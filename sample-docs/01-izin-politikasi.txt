@@ -1,0 +1,5 @@
+Nova Yazılım çalışanları kıdemlerine göre yıllık ücretli izin kullanır. Bir yıldan beş yıla kadar kıdemi olan çalışanlar yılda 14 iş günü, beş yıl ve üzeri kıdemi olanlar yılda 20 iş günü izin hakkına sahiptir.
+
+İzin talepleri en az 5 iş günü önceden yöneticiye iletilir. Yönetici talebi 2 iş günü içinde yanıtlar. Kullanılmayan izin günlerinden en fazla 5 gün bir sonraki yıla devredilebilir.
+
+Hastalık izni için doktor raporu gerekir. Rapor, çalışanın işe döndüğü ilk gün İK birimine teslim edilir. Hastalık izni yıllık izinden düşülmez.

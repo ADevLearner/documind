@@ -1,0 +1,5 @@
+Müşterilere kesilen faturalarda ödeme süresi fatura tarihinden itibaren 30 gündür. Süresi geçen faturalara aylık %2 gecikme faizi uygulanır.
+
+10.000 TL üzerindeki faturalar gönderilmeden önce ikinci onay gerektirir. İkinci onayı finans müdürü verir. Faturalar e-fatura olarak, işlem tarihinden en geç 3 iş günü içinde düzenlenir.
+
+Müşteri iade talebi, fatura tarihinden itibaren 14 gün içinde yazılı olarak yapılmalıdır. İade onaylanırsa tutar 10 iş günü içinde ödenir.

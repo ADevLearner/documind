@@ -1,0 +1,22 @@
+
+{"id": 1, "question": "Beş yıldan fazla kıdemi olan çalışan yılda kaç gün izin kullanır?", "expected": "20 iş günü", "source_doc": 1}
+{"id": 2, "question": "İzin talebi kaç gün önceden iletilmelidir?", "expected": "5 iş günü", "source_doc": 1}
+{"id": 3, "question": "Kullanılmayan izinden en fazla kaç gün devredilebilir?", "expected": "5 gün", "source_doc": 1}
+{"id": 4, "question": "Hastalık raporu hangi birime teslim edilir?", "expected": "İK", "source_doc": 1}
+{"id": 5, "question": "Fatura ödeme süresi kaç gündür?", "expected": "30 gün", "source_doc": 2}
+{"id": 6, "question": "Gecikme faizi oranı nedir?", "expected": "%2", "source_doc": 2}
+{"id": 7, "question": "10.000 TL üzerindeki faturalar için ne gerekir?", "expected": "ikinci onay", "source_doc": 2}
+{"id": 8, "question": "Haftada en fazla kaç gün uzaktan çalışılabilir?", "expected": "2 gün", "source_doc": 3}
+{"id": 9, "question": "Çekirdek çalışma saatleri nedir?", "expected": "10:00-16:00", "source_doc": 3}
+{"id": 10, "question": "Aylık internet desteği ne kadardır?", "expected": "500 TL", "source_doc": 3}
+{"id": 11, "question": "Parola en az kaç karakter olmalıdır?", "expected": "12", "source_doc": 4}
+{"id": 12, "question": "Parola kaç günde bir değiştirilir?", "expected": "90", "source_doc": 4}
+{"id": 13, "question": "Kayıp cihaz ne kadar sürede bildirilmelidir?", "expected": "1 saat", "source_doc": 4}
+{"id": 14, "question": "Günlük yemek masrafı limiti nedir?", "expected": "400 TL", "source_doc": 5}
+{"id": 15, "question": "Gecelik konaklama limiti nedir?", "expected": "3.000 TL", "source_doc": 5}
+{"id": 16, "question": "Masraf formu ayın kaçına kadar teslim edilir?", "expected": "5", "source_doc": 5}
+{"id": 17, "question": "Nova Yazılım hangi yıl kuruldu?", "expected": "Belgelerde yok", "source_doc": null}
+{"id": 18, "question": "Şirketin genel müdürü kimdir?", "expected": "Belgelerde yok", "source_doc": null}
+{"id": 19, "question": "Ofis kaç katlıdır?", "expected": "Belgelerde yok", "source_doc": null}
+{"id": 20, "question": "Maaşlar ayın kaçında yatırılır?", "expected": "Belgelerde yok", "source_doc": null}
+

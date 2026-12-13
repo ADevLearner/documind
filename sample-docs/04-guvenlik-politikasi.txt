@@ -1,0 +1,5 @@
+Tüm hesap parolaları en az 12 karakter olmalı ve 90 günde bir değiştirilmelidir. İki adımlı doğrulama tüm çalışanlar için zorunludur.
+
+Kayıp veya çalınan cihaz, fark edildikten sonra en geç 1 saat içinde güvenlik ekibine bildirilir. Güvenlik olayları guvenlik@nova.example adresine yazılır.
+
+Müşteri verileri kişisel cihazlara indirilemez ve kişisel e-posta hesaplarına gönderilemez. Bu kuralı ihlal eden çalışan hakkında disiplin süreci başlatılır.
