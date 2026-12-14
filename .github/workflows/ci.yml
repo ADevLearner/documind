@@ -1,5 +1,9 @@
 name: ci
 
+permissions:
+  contents: read
+
+
 on:
   pull_request:
   push:
@@ -7,6 +11,9 @@ on:
 
 jobs:
   test:
+    permissions:
+      contents: read
+
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
