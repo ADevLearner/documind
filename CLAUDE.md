@@ -1,11 +1,11 @@
-# DocuMind Proje Kuralları
+# DocuMind Project Rules
 
-## Çalıştırma ve Test
-- API sunucusu: `API_KEY=gizli uv run uvicorn documind.main:app --env-file .env --reload`
-- Testler: `uv run pytest`
-- Örnek veri yükleme: `uv run python seed.py` (ID'lerin 1-5 aralığında kalmasına dikkat et)
+## Running and Tests
+- API server: `API_KEY=gizli uv run uvicorn documind.main:app --env-file .env --reload`
+- Tests: `uv run pytest`
+- Seed sample data: `uv run python seed.py` (make sure IDs stay within the 1–5 range)
 
-## Dikkat Edilecekler
-- Testlerde gerçek dış API çağrısı yapma; mock/monkeypatch kullan.
-- `.env` ve `.venv/` dosyalarını repoya dahil etme.
-- Yeni değişiklikleri doğrudan `main` üzerinde biriktirmek yerine ayrı yerel dalda geliştirip test ettikten sonra birleştir.
+## Notes and Guardrails
+- Do not make real external API calls in tests; use mocks/monkeypatch.
+- Do not commit `.env` or `.venv/` files to the repository.
+- Develop new changes on a separate local branch and test them before merging, rather than accumulating changes directly on `main` (or `master`).
