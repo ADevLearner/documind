@@ -1,3 +1,4 @@
+from typing import Any, cast
 from datetime import datetime
 import json
 import logging
@@ -21,7 +22,7 @@ limiter = Limiter(key_func=get_remote_address)
 
 app = FastAPI(title="DocuMind API")
 app.state.limiter = limiter
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_exception_handler(RateLimitExceeded, cast(Any, _rate_limit_exceeded_handler))
 
 
 @app.middleware("http")
@@ -83,11 +84,22 @@ def create_document(doc: DocumentIn, x_api_key: str = Header()) -> Document:
             (doc.title, doc.text),
         ).fetchone()
         conn.commit()
+    if row is None:
+
+        raise RuntimeError("Kayıt oluşturulduktan sonra satır dönmedi")
+
+    doc_row = cast(Any, row)
+
     return Document(
-        id=row.id,
-        title=row.title,
-        text=row.text,
-        created_at=row.created_at,
+
+        id=doc_row.id,
+
+        title=doc_row.title,
+
+        text=doc_row.text,
+
+        created_at=doc_row.created_at,
+
     )
 
 
@@ -105,11 +117,17 @@ def list_documents(x_api_key: str = Header()) -> list[Document]:
         ).fetchall()
     return [
         Document(
-            id=r.id,
-            title=r.title,
-            text=r.text,
-            created_at=r.created_at,
+
+            id=cast(Any, r).id,
+
+            title=cast(Any, r).title,
+
+            text=cast(Any, r).text,
+
+            created_at=cast(Any, r).created_at,
+
         )
+
         for r in rows
     ]
 
