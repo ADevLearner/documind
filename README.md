@@ -88,3 +88,7 @@ docker compose up --build
 | `sample-docs/` | Sample documents and seeding scripts. |
 | `tests/` | Automated unit and API tests. |
 | `Dockerfile`, `docker-compose.yml`, `.dockerignore` | Container build and orchestration files. |
+
+### Local Setup Notes
+- Local `docker compose` maps the API container to `http://127.0.0.1:8080` (`8000` is used when running `uvicorn` directly locally).
+- Run local tests with `uv run pytest -q` (or `PYTHONPATH=src:. uv run pytest -q`).
