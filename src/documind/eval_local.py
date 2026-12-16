@@ -14,16 +14,22 @@ def score_case(case: dict[str, Any], result: dict[str, Any] | None) -> dict[str,
         }
 
     answer = str(result.get("answer", ""))
-    sources = result.get("sources")
-    valid_sources = isinstance(sources, list) and all(
-        not isinstance(s, bool) and isinstance(s, int) for s in sources
-    )
+    raw_sources = result.get("sources")
+    sources: list[int] | None = None
+    if isinstance(raw_sources, list) and all(
+        not isinstance(s, bool) and isinstance(s, int) for s in raw_sources
+    ):
+        sources = raw_sources
 
+    valid_sources = sources is not None
     expected_doc = case.get("source_doc")
-    if expected_doc is None:
-        has_source = valid_sources and len(sources) == 0
+
+    if sources is None:
+        has_source = False
+    elif expected_doc is None:
+        has_source = len(sources) == 0
     else:
-        has_source = valid_sources and expected_doc in sources
+        has_source = expected_doc in sources
 
     expected_text = str(case.get("expected", "")).lower()
     contains_expected = bool(expected_text) and expected_text in answer.lower()

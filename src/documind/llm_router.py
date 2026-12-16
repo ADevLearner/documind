@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import os
-from typing import Callable
+from typing import Any, Callable, cast
 
 import requests
 
@@ -112,7 +112,7 @@ def _call_openai(prompt: str, system: str, model: str | None) -> str:
         messages.append({"role": "system", "content": system})
     messages.append({"role": "user", "content": prompt})
 
-    resp = client.chat.completions.create(model=selected_model, messages=messages)
+    resp = client.chat.completions.create(model=selected_model, messages=cast(Any, messages))
     choice = resp.choices[0].message
     return str(getattr(choice, "content", "") or "")
 

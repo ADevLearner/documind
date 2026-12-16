@@ -1,3 +1,4 @@
+from typing import Any, Callable, cast
 import json
 import os
 import re
@@ -63,7 +64,7 @@ def rrf(*rankings: list[int], k: int = 60) -> list[int]:
     for ranking in rankings:
         for rank, item in enumerate(ranking):
             score[item] = score.get(item, 0.0) + 1.0 / (k + rank)
-    return sorted(score, key=score.get, reverse=True)
+    return sorted(score, key=lambda item: score[item], reverse=True)
 
 
 def embed_query(q: str) -> np.ndarray:
@@ -153,7 +154,7 @@ def history(session_id: str, n: int = 10) -> list[dict]:
         """,
         (session_id, n),
     ).fetchall()
-    return [{"role": r.role, "content": r.content} for r in reversed(rows)]
+    return [{"role": cast(Any, r).role, "content": cast(Any, r).content} for r in reversed(rows)]
 
 
 def save_turn(session_id: str, question: str, answer: str) -> None:
@@ -254,7 +255,7 @@ def get_document(doc_id: int):
     return conn.execute("SELECT id, title, text FROM documents WHERE id = %s", (doc_id,)).fetchone()
 
 
-TOOLS = {
+TOOLS: dict[str, Callable[..., Any]] = {
     "get_document": lambda id: get_document(id).text,
     "search_documents": lambda query: [c.content for c in hybrid_search(query)[:5]],
 }
@@ -270,4 +271,4 @@ def call_tool(role: str, name: str, args: dict):
         raise PermissionError(f"{role} rolü '{name}' aracını kullanamaz")
     if name not in TOOLS:
         raise KeyError(f"Tanımsız araç: {name}")
-    return TOOLS[name](**args)
+    return TOOLS[name](**cast(dict[str, Any], args))
