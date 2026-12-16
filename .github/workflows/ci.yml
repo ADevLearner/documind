@@ -1,29 +1,16 @@
-name: ci
-
-permissions:
-  contents: read
-
+name: Local CI
 
 on:
   pull_request:
-  push:
     branches: [master, main]
 
 jobs:
   test:
-    permissions:
-      contents: read
-
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv sync
-      - run: uv run pytest -q
-deploy:
-    needs: test
-    if: github.ref == 'refs/heads/master'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: echo "Build container image and deploy to cloud provider"
+      - name: Install dependencies
+        run: uv sync --frozen --dev
+      - name: Run unit and security tests
+        run: PYTHONPATH=src:. uv run pytest -q
