@@ -1,3 +1,5 @@
+# NOT: Taslak manifesttir; terraform/kubectl tam dogrulamasi henuz yapilmamistir.
+# NOT: Asama 5 is kuyrugu icin worker servisi (deployment-worker.yaml) henuz depoda yok; canli geciste eklenecek.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
