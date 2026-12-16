@@ -59,3 +59,19 @@ def test_summarize_error_tags_unknown_raises_value_error():
 
     with pytest.raises(ValueError):
         summarize_error_tags([{"error_tag": "bilinmeyen"}])
+
+
+def test_container_hardening_and_healthcheck_hygiene():
+    root = Path(__file__).resolve().parents[1]
+    dockerfile = (root / "Dockerfile").read_text(encoding="utf-8")
+    assert "FROM python:" in dockerfile
+    assert "USER appuser" in dockerfile
+    assert "uvicorn" in dockerfile
+
+    compose = (root / "docker-compose.yml").read_text(encoding="utf-8")
+    assert "pg_isready" in compose
+    assert "service_healthy" in compose
+
+    env_example = (root / ".env.example").read_text(encoding="utf-8")
+    assert "API_KEY=" in env_example
+    assert "DATABASE_URL=" in env_example
