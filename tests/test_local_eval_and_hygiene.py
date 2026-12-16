@@ -38,3 +38,24 @@ def test_dockerignore_excludes_sensitive_and_local_paths():
     }
     for required in (".env", ".git", ".venv"):
         assert required in lines, f"{required} .dockerignore içinde olmalı"
+
+
+def test_score_case_invalid_or_mismatched_results():
+    assert score_case({"expected": "30 gün", "source_doc": 2}, None) == {
+        "valid_json": False,
+        "has_source": False,
+        "contains_expected": False,
+    }
+    assert score_case({"expected": "30 gün", "source_doc": 2}, {"answer": "Farklı", "sources": [2]})[
+        "contains_expected"
+    ] is False
+    assert score_case({"expected": "30 gün", "source_doc": 2}, {"answer": "30 gün", "sources": [True]})[
+        "valid_json"
+    ] is False
+
+
+def test_summarize_error_tags_unknown_raises_value_error():
+    import pytest
+
+    with pytest.raises(ValueError):
+        summarize_error_tags([{"error_tag": "bilinmeyen"}])

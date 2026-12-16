@@ -15,7 +15,9 @@ def score_case(case: dict[str, Any], result: dict[str, Any] | None) -> dict[str,
 
     answer = str(result.get("answer", ""))
     sources = result.get("sources")
-    valid_sources = isinstance(sources, list) and all(isinstance(s, int) for s in sources)
+    valid_sources = isinstance(sources, list) and all(
+        not isinstance(s, bool) and isinstance(s, int) for s in sources
+    )
 
     expected_doc = case.get("source_doc")
     if expected_doc is None:
@@ -38,8 +40,9 @@ def summarize_error_tags(items: list[dict[str, Any]]) -> dict[str, int]:
     counts = Counter({tag: 0 for tag in VALID_ERROR_TAGS})
     for item in items:
         tag = item.get("error_tag")
-        if tag in counts:
-            counts[tag] += 1
-        elif tag is not None:
-            counts[str(tag)] += 1
+        if tag is None:
+            continue
+        if tag not in counts:
+            raise ValueError(f"Bilinmeyen error_tag: {tag!r}")
+        counts[tag] += 1
     return dict(counts)
