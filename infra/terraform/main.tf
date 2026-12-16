@@ -1,3 +1,4 @@
+# NOT: Bu dosya taslak asamasindadir; ortamda terraform kurulu olmadigi icin terraform validate henuz calistirilmamistir.
 terraform {
   required_version = ">= 1.6.0"
 }
