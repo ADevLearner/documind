@@ -14,5 +14,7 @@ jobs:
         run: uv python install 3.12
       - name: Install dependencies
         run: uv sync --frozen --dev
+      - name: Run static type checks
+        run: PYTHONPATH=src:. uv run --with mypy mypy src
       - name: Run unit and security tests
         run: PYTHONPATH=src:. uv run pytest -q
