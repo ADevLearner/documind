@@ -37,5 +37,12 @@ jobs:
         run: uv sync --frozen --dev
       - name: Run static type checks
         run: PYTHONPATH=src:. uv run --with mypy mypy src
+      - name: Enable pgvector extension
+        run: |
+          uv run python -c '
+          import os, psycopg
+          with psycopg.connect(os.environ["DATABASE_URL"], autocommit=True) as conn:
+              conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
+          '
       - name: Run unit and security tests
         run: PYTHONPATH=src:. uv run pytest -q
