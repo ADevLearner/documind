@@ -3,10 +3,31 @@ name: CI
 on:
   pull_request:
     branches: [master, main]
+  push:
+    branches: [master, main]
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: dev
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PYTHONPATH: src:.
+      API_KEY: gizli
+      DATABASE_URL: postgresql://postgres:dev@localhost:5432/postgres
+      CLOUDFLARE_ACCOUNT_ID: test-account-id
+      CLOUDFLARE_API_TOKEN: test-api-token
+      LLM_PROVIDER: cloudflare
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
