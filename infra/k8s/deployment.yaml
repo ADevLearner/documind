@@ -1,0 +1,45 @@
+# NOT: Taslak manifesttir; terraform/kubectl tam dogrulamasi henuz yapilmamistir.
+# NOT: Asama 5 is kuyrugu icin worker servisi (deployment-worker.yaml) henuz depoda yok; canli geciste eklenecek.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: documind-api
+  labels:
+    app: documind-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: documind-api
+  template:
+    metadata:
+      labels:
+        app: documind-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/adevlearner/documind:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: documind-config
+            - secretRef:
+                name: documind-secrets
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          readinessProbe:
+            tcpSocket:
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20

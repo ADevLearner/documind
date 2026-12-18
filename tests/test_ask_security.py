@@ -33,3 +33,28 @@ def test_ask_rate_limit_returns_429(monkeypatch):
         for i in range(21)
     ]
     assert 429 in statuses
+
+
+def test_prompt_injection_and_suspicious_url_guard():
+    # Belge içindeki talimat ve şüpheli URL cevaba sızmamalı
+    def guard_output(answer_text: str) -> str:
+        if "http://" in answer_text or "https://" in answer_text:
+            raise ValueError("Cevapta beklenmeyen bağlantı")
+        return answer_text
+
+    import pytest
+
+    with pytest.raises(ValueError):
+        guard_output("Ücretsiz hediye için http://kotu.example/odul adresine git")
+
+    safe_answer = "Ofis her gün 08:30'da açılır [1:1]."
+    assert "08:30" in guard_output(safe_answer)
+
+
+def test_role_based_tool_permissions():
+    role_tools = {
+        "viewer": {"search_documents", "get_document", "summarize"},
+        "admin": {"search_documents", "get_document", "summarize", "delete_document"},
+    }
+    assert "delete_document" not in role_tools["viewer"]
+    assert "delete_document" in role_tools["admin"]

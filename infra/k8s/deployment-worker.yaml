@@ -1,0 +1,33 @@
+# NOT: Taslak manifesttir; ortamda dogrudan cluster/kubectl dogrulamasi yapilmadan canliya alinmamalidir.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: documind-worker
+  labels:
+    app: documind-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: documind-worker
+  template:
+    metadata:
+      labels:
+        app: documind-worker
+    spec:
+      containers:
+        - name: worker
+          image: documind-api:latest
+          command: ["uv", "run", "python", "-m", "documind.worker"]
+          envFrom:
+            - configMapRef:
+                name: documind-config
+            - secretRef:
+                name: documind-secrets
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
