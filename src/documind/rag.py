@@ -35,7 +35,11 @@ CHAT_MODEL = (
     or os.environ.get("CF_MODEL", "").strip()
     or "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 )
-EMBED_MODEL = os.getenv("CF_EMBED_MODEL", "@cf/baai/bge-base-en-v1.5")
+EMBED_MODEL = (
+    os.environ.get("CLOUDFLARE_EMBED_MODEL", "").strip()
+    or os.environ.get("CF_EMBED_MODEL", "").strip()
+    or "@cf/baai/bge-base-en-v1.5"
+)
 
 SYSTEM = "Yalnızca verilen belgelere dayanarak cevap ver. Bulamazsan 'Belgelerde yok' de."
 TEMPLATE = Path("prompts/answer.md").read_text(encoding="utf-8")
