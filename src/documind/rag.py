@@ -29,7 +29,12 @@ if not ACCOUNT_ID or not API_TOKEN:
     )
 DATABASE_URL = os.environ["DATABASE_URL"]
 
-CHAT_MODEL = os.getenv("CF_MODEL", "@cf/meta/llama-3.3-70b-instruct-fp8-fast")
+CHAT_MODEL = (
+    os.environ.get("CLOUDFLARE_AI_MODEL", "").strip()
+    or os.environ.get("CF_AI_MODEL", "").strip()
+    or os.environ.get("CF_MODEL", "").strip()
+    or "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+)
 EMBED_MODEL = os.getenv("CF_EMBED_MODEL", "@cf/baai/bge-base-en-v1.5")
 
 SYSTEM = "Yalnızca verilen belgelere dayanarak cevap ver. Bulamazsan 'Belgelerde yok' de."
