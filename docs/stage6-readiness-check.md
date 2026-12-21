@@ -1,6 +1,6 @@
 # Aşama 6: 1M Ölçekleme ve Veri Seti Kontrolü
 
-- **Mimari dokümanı:** `docs/stage6-architecture-design.md`
-- **Worker / altyapı:** `infra/` manifestlerindeki `pgvector` HNSW bellek/indeks varsayımları doğrulanmalı.
-- **Veri seti doğrulama:** `scripts/gpu_prep/validate_datasets.py` çıktısı kontrol edildi.
-- **Test / prod izolasyonu:** `DOCUMIND_SKIP_DB_CONNECT` ve test şeması yalnızca test/CI adımlarında kalmalı; üretim manifestleriyle çakışmamalı.
+- **Mimari referansı:** `docs/stage6-architecture-design.md`
+- **pgvector HNSW:** 1M chunk hedefinde `m` / `ef_construction` ve bellek/RAM bütçesi `infra/` worker manifestiyle eşleştirilmeli.
+- **Veri seti kontrolü:** `scripts/gpu_prep/validate_datasets.py` ile SFT/DPO ve eval satırları doğrulanmalı.
+- **İzolasyon:** `DOCUMIND_SKIP_DB_CONNECT` ve test şeması yalnızca CI/test adımlarında aktif olmalı.
