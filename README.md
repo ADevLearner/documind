@@ -23,7 +23,7 @@ cp .env.example .env
 | `API_KEY` | Shared secret sent via the `x-api-key` header for protected endpoints. |
 | `DATABASE_URL` | PostgreSQL connection string (for example, `postgresql://postgres:dev@localhost:5432/postgres`). |
 | `LLM_PROVIDER` | Active LLM provider: `cloudflare` (default), `anthropic`, or `openai`. |
-| `CF_ACCOUNT_ID`, `CF_API_TOKEN`, `CF_AI_MODEL` | Cloudflare Workers AI settings. |
+| `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_AI_MODEL`, `CF_EMBED_MODEL` | Cloudflare Workers AI and embedding model settings. |
 | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Anthropic (Claude) settings. |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | OpenAI settings. |
 
