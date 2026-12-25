@@ -285,3 +285,24 @@ TOOLS = {
     "get_document": lambda id: get_document(id).text,
     "search_documents": lambda query: [c.content for c in hybrid_search(query)[:5]],
 }
+
+
+# --- stage5-6-threshold-hook ---
+def write_stage5_summary(results: list[dict], min_score: float, out_path: str = "docs/reports/eval-summary.json") -> int:
+    import json
+    from documind.eval_local import summarize_error_tags
+
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tags = summarize_error_tags(results)
+    scores = [float(r.get("score", 0.0)) for r in results]
+    mean_score = sum(scores) / len(scores) if scores else 0.0
+    payload = {
+        "count": len(results),
+        "mean_score": round(mean_score, 4),
+        "min_score": min_score,
+        "passed": mean_score >= min_score,
+        "error_tags": tags,
+    }
+    out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return 0 if payload["passed"] else 1

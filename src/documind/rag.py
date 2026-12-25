@@ -14,12 +14,32 @@ from pydantic import BaseModel
 
 load_dotenv()
 
-ACCOUNT_ID = os.environ["CLOUDFLARE_ACCOUNT_ID"]
-API_TOKEN = os.environ["CLOUDFLARE_API_TOKEN"]
+ACCOUNT_ID = (
+    os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    or os.environ.get("CF_ACCOUNT_ID", "").strip()
+)
+API_TOKEN = (
+    os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    or os.environ.get("CF_API_TOKEN", "").strip()
+    or os.environ.get("CLOUDFLARE_API_KEY", "").strip()
+)
+if not ACCOUNT_ID or not API_TOKEN:
+    raise RuntimeError(
+        "Cloudflare Workers AI için CLOUDFLARE_ACCOUNT_ID ve CLOUDFLARE_API_TOKEN gerekli."
+    )
 DATABASE_URL = os.environ["DATABASE_URL"]
 
-CHAT_MODEL = os.getenv("CF_MODEL", "@cf/meta/llama-3.3-70b-instruct-fp8-fast")
-EMBED_MODEL = os.getenv("CF_EMBED_MODEL", "@cf/baai/bge-base-en-v1.5")
+CHAT_MODEL = (
+    os.environ.get("CLOUDFLARE_AI_MODEL", "").strip()
+    or os.environ.get("CF_AI_MODEL", "").strip()
+    or os.environ.get("CF_MODEL", "").strip()
+    or "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+)
+EMBED_MODEL = (
+    os.environ.get("CLOUDFLARE_EMBED_MODEL", "").strip()
+    or os.environ.get("CF_EMBED_MODEL", "").strip()
+    or "@cf/baai/bge-base-en-v1.5"
+)
 
 SYSTEM = "Yalnızca verilen belgelere dayanarak cevap ver. Bulamazsan 'Belgelerde yok' de."
 TEMPLATE = Path("prompts/answer.md").read_text(encoding="utf-8")

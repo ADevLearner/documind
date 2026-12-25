@@ -31,18 +31,24 @@ def resolve_provider(explicit_provider: str | None = None) -> str:
 
 
 def _call_cloudflare(prompt: str, system: str, model: str | None) -> str:
-    account_id = os.environ.get("CF_ACCOUNT_ID", "").strip()
+    account_id = (
+        os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+        or os.environ.get("CF_ACCOUNT_ID", "").strip()
+    )
     api_token = (
-        os.environ.get("CF_API_TOKEN", "").strip()
-        or os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+        os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+        or os.environ.get("CF_API_TOKEN", "").strip()
     )
     selected_model = (
         model
+        or os.environ.get("CLOUDFLARE_AI_MODEL", "").strip()
         or os.environ.get("CF_AI_MODEL", "").strip()
         or "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
     )
     if not account_id or not api_token:
-        raise RuntimeError("Cloudflare Workers AI için CF_ACCOUNT_ID ve CF_API_TOKEN gerekli.")
+        raise RuntimeError(
+            "Cloudflare Workers AI için CLOUDFLARE_ACCOUNT_ID ve CLOUDFLARE_API_TOKEN gerekli."
+        )
 
     url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{selected_model}"
     messages = []
