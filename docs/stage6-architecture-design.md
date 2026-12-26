@@ -25,3 +25,19 @@
 - **Aşama 4–5 kapanış notu:** PR CI 4/4 yeşil, yerel `health=200` / `auth=401` doğrulandı; Aşama 5 Cloudflare-only kıyaslama raporu kaydedildi.
 - **1M ölçek notu:** Küçük veri baz ölçümüdür; 1M parça ve `vector(1024)` HNSW bellek/disk projeksiyonu ayrı hedef olarak korunur.
 - **HNSW karşılaştırma (`ef_search=80`, sıcak önbellek):** `Index Scan using chunks_embedding_hnsw_idx`, `Execution Time: 0.147 ms`, `Planning Time: 0.643 ms`, `Buffers: shared hit=70` (disk `read` yok; 14 satırlık baz ölçüm).
+## Bolum 3 - jobs Kuyrugu, Gecikme Olcumu ve 1M vector(1024) HNSW Projeksiyonu
+
+### 3.1 jobs Kuyruk Tablosu Semasi (Planlanan)
+- Tablo: `jobs(id, doc_id, job_type, status, attempts, error_msg, created_at, started_at, finished_at)`
+- Durumlar: `queued`, `running`, `done`, `failed` (`FOR UPDATE SKIP LOCKED` ile worker cekimi).
+- Indeks: `(status, created_at)` partial index (`status IN ('queued', 'running')`).
+
+### 3.2 Kuyruk Gecikmesi SQL Kontrolleri
+- Dagilim: `SELECT status, count(*) FROM jobs GROUP BY status ORDER BY status;`
+- Bekleme/calisma p50-p95: `percentile_cont(0.5)` ve `percentile_cont(0.95)` ile `started_at - created_at` ve `finished_at - started_at` farklari.
+
+### 3.3 1M vector(1024) HNSW Kapasite Projeksiyonu
+- Baz olcum (2026-12-25): `public.chunks` = 14 satir, `vector(768)`, `chunks_embedding_hnsw_idx` (80 kB); `ef_search=40` -> 2.879 ms (`shared hit=53 read=17`), `ef_search=80` -> 0.147 ms (`shared hit=70`). `jobs` tablosu henuz yok.
+- Ham vektor verisi (1M x 1024 x 4 byte): ~4.0 GB (tuple/header haric).
+- HNSW indeks (m=16): ~6-10 GB tahmini alan.
+- Hedef `shared_buffers`: 8-16 GB; kuyruk hedefi: `wait_p95 < 30s`.
