@@ -24,3 +24,4 @@
 - **Kuyruk (`jobs`):** Tablo yok; asenkron kuyruk ölçümü ertelenmiş.
 - **Aşama 4–5 kapanış notu:** PR CI 4/4 yeşil, yerel `health=200` / `auth=401` doğrulandı; Aşama 5 Cloudflare-only kıyaslama raporu kaydedildi.
 - **1M ölçek notu:** Küçük veri baz ölçümüdür; 1M parça ve `vector(1024)` HNSW bellek/disk projeksiyonu ayrı hedef olarak korunur.
+- **HNSW karşılaştırma (`ef_search=80`, sıcak önbellek):** `Index Scan using chunks_embedding_hnsw_idx`, `Execution Time: 0.147 ms`, `Planning Time: 0.643 ms`, `Buffers: shared hit=70` (disk `read` yok; 14 satırlık baz ölçüm).
